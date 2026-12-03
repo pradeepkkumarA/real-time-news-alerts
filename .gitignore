@@ -9,3 +9,7 @@ dist/
 # assessment documents (confidential, do not publish)
 *.pdf
 *.docx
+
+# local screenshots / shortcuts
+help me/
+*.lnk
