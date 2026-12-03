@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
+# Baked into the bundle at build time by Vite. Not a secret.
+# A VITE_API_URL set in the Netlify dashboard overrides this.
+[build.environment]
+  VITE_API_URL = "https://news-alerts-api.onrender.com"
+  NODE_VERSION = "22"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
