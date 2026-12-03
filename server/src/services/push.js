@@ -1,11 +1,19 @@
 import webpush from 'web-push';
 import { env } from '../config/env.js';
 
-export const pushEnabled = Boolean(env.vapid.publicKey && env.vapid.privateKey);
-
-if (pushEnabled) {
-  webpush.setVapidDetails(env.vapid.subject, env.vapid.publicKey, env.vapid.privateKey);
+// Push is optional: invalid VAPID settings disable it with a warning instead of crashing the server.
+function initPush() {
+  if (!env.vapid.publicKey || !env.vapid.privateKey) return false;
+  try {
+    webpush.setVapidDetails(env.vapid.subject, env.vapid.publicKey, env.vapid.privateKey);
+    return true;
+  } catch (err) {
+    console.warn(`[push] disabled, invalid VAPID settings: ${err.message}`);
+    return false;
+  }
 }
+
+export const pushEnabled = initPush();
 
 /** Returns 'ok', 'gone' (subscription expired) or 'error'. */
 export async function sendPush(subscription, payload) {

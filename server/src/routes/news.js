@@ -2,6 +2,7 @@ import { Router } from 'express';
 import Article from '../models/Article.js';
 import { CATEGORIES, FREQUENCIES } from '../config/constants.js';
 import { env } from '../config/env.js';
+import { pushEnabled } from '../services/push.js';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 router.get('/meta', async (_req, res, next) => {
   try {
     const sources = (await Article.distinct('source')).sort();
-    res.json({ categories: CATEGORIES, frequencies: FREQUENCIES, sources, vapidPublicKey: env.vapid.publicKey });
+    res.json({ categories: CATEGORIES, frequencies: FREQUENCIES, sources, vapidPublicKey: pushEnabled ? env.vapid.publicKey : '' });
   } catch (err) {
     next(err);
   }

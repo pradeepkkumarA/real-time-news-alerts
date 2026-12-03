@@ -1,5 +1,20 @@
 import 'dotenv/config';
 
+// Tolerate values pasted into hosting dashboards with stray whitespace, quotes or a "KEY=" prefix.
+for (const [key, raw] of Object.entries(process.env)) {
+  if (typeof raw !== 'string') continue;
+  let v = raw;
+  for (let prev; prev !== v; ) {
+    prev = v;
+    v = v.trim();
+    if (v.startsWith(key) && v.slice(key.length).trimStart().startsWith('=')) {
+      v = v.slice(key.length).trimStart().slice(1);
+    }
+    if (v.length >= 2 && /^(["']).*\1$/s.test(v)) v = v.slice(1, -1);
+  }
+  if (v !== raw) process.env[key] = v;
+}
+
 const isProd = process.env.NODE_ENV === 'production';
 
 if (isProd && !process.env.JWT_SECRET) {
