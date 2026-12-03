@@ -2,6 +2,15 @@
 
 _Last checked: 3 Dec 2026_
 
+## ✅ Current status: LIVE and working
+- Frontend: https://astonishing-stardust-2a8c14.netlify.app (auto-deploys from `main`; API URL set in `client/netlify.toml`)
+- Backend: https://news-alerts-api.onrender.com (`/health` returns ok; auto-deploys from `main` via `render.yaml`)
+- Database: MongoDB Atlas cluster `news-app-cluster`, db `news-alerts`
+- Push notifications: enabled (VAPID keys set on Render)
+- Still optional / to do: Gmail SMTP for real alert emails; UptimeRobot ping on `/health` so the free Render instance does not sleep
+
+Sections 2 to 4 below describe the original problems and how they were fixed.
+
 ## 1. What this project is
 
 A **MERN** web app that collects news from many sources and sends each user alerts based on what they like.
