@@ -105,6 +105,6 @@ Note: locally `client/.env` points to port **5001**, but `server/.env.example` u
 
 ## 6. Repo housekeeping notes
 - `server/package.json` has uncommitted dependency bumps (`mongoose` 8.24, `dotenv` 16.6). They are safe to commit.
-- `real time news app - Shortcut.lnk` is a Windows shortcut. Do not commit it (it could be added to `.gitignore`).
+- `*.lnk` shortcuts and the `help me/` screenshots folder are git-ignored.
 - `instruction.docx` and `Real-time News Application.pdf` are git-ignored on purpose (marked confidential), so they stay out of GitHub.
 - `.env` files are git-ignored. Keep it that way: secrets go only in the Render and Netlify dashboards.
